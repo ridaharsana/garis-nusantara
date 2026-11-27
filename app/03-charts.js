@@ -4,7 +4,7 @@
 
 import { POPULATION_BANDS } from './01-data-provinces.js';
 
-const BAND_FILLS = ['#8f1d22', '#c1272d', '#d4694a', '#0e7a6d', '#7fb3a8', '#cfd8ce'];
+const BAND_FILLS = ['#5f1216', '#c1272d', '#d4694a', '#0e7a6d', '#7fb3a8', '#cfd8ce'];
 
 export function bandFill(bandId) {
   const index = POPULATION_BANDS.findIndex((band) => band.id === bandId);

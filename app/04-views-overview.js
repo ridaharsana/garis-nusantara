@@ -1,9 +1,11 @@
-// Overview view — the atlas cover: headline figures, growth and sector
-// charts, and cards linking to every other section.
+// Overview view — the atlas cover: headline figures, the two headline
+// trends (growth and poverty) side by side, sector and island charts,
+// and cards linking to every other section.
 
 import {
   HEADLINE_KPIS,
   GDP_GROWTH_SERIES,
+  POVERTY_SERIES,
   GDP_BY_SECTOR,
   GDP_BY_ISLAND,
 } from './02-data-indicators.js';
@@ -20,6 +22,7 @@ function kpiCard(kpi) {
 export function renderOverviewView() {
   const kpis = HEADLINE_KPIS.map(kpiCard).join('');
   const growth = renderLineChart(GDP_GROWTH_SERIES, { title: 'GDP growth 2020 to 2024' });
+  const poverty = renderLineChart(POVERTY_SERIES, { title: 'Poverty rate, September 2020 to 2024' });
   const sectors = renderBarChart(GDP_BY_SECTOR, {
     title: 'Share of GDP by sector',
     colors: ['#0e7a6d', '#c1272d', '#43536e', '#d4694a', '#7fb3a8'],
@@ -41,11 +44,18 @@ export function renderOverviewView() {
   <span class="section-src">BPS – Statistics Indonesia</span></div>
   <div class="kpi-band">${kpis}</div>
 
-  <div class="section-head"><span class="section-num">02</span><h2>Growth and the shape of the economy</h2></div>
-  <div class="chart-card">
-    <h3>GDP growth, 2020–2024</h3>
-    <p class="chart-sub">Percent year on year. Source: ${GDP_GROWTH_SERIES.source}</p>
-    ${growth}
+  <div class="section-head"><span class="section-num">02</span><h2>Two trends, and the shape of the economy</h2></div>
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>GDP growth, 2020–2024</h3>
+      <p class="chart-sub">Percent year on year. Source: ${GDP_GROWTH_SERIES.source}</p>
+      ${growth}
+    </div>
+    <div class="chart-card">
+      <h3>Poverty rate, Sep 2020–2024</h3>
+      <p class="chart-sub">Percent of population, September rounds — falling every year since 2020. Source: ${POVERTY_SERIES.source}</p>
+      ${poverty}
+    </div>
   </div>
   <div class="two-col">
     <div class="chart-card">
