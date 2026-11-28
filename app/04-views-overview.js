@@ -1,6 +1,6 @@
 // Overview view — the atlas cover: headline figures, the two headline
-// trends (growth and poverty) side by side, sector and island charts,
-// and cards linking to every other section.
+// trends (growth and poverty) side by side with a start-year picker,
+// sector and island charts, and cards linking to every other section.
 
 import {
   HEADLINE_KPIS,
@@ -45,16 +45,26 @@ export function renderOverviewView() {
   <div class="kpi-band">${kpis}</div>
 
   <div class="section-head"><span class="section-num">02</span><h2>Two trends, and the shape of the economy</h2></div>
+  <div class="controls">
+    <label for="trend-from">Trends from</label>
+    <select id="trend-from">
+      <option value="2020" selected>2020 (full series)</option>
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+      <option value="2023">2023</option>
+    </select>
+    <span class="result-count">Both trend charts redraw from the year you pick</span>
+  </div>
   <div class="two-col">
     <div class="chart-card">
-      <h3>GDP growth, 2020–2024</h3>
+      <h3 id="growth-title">GDP growth, 2020–2024</h3>
       <p class="chart-sub">Percent year on year. Source: ${GDP_GROWTH_SERIES.source}</p>
-      ${growth}
+      <div id="growth-chart">${growth}</div>
     </div>
     <div class="chart-card">
-      <h3>Poverty rate, Sep 2020–2024</h3>
+      <h3 id="poverty-title">Poverty rate, Sep 2020–2024</h3>
       <p class="chart-sub">Percent of population, September rounds — falling every year since 2020. Source: ${POVERTY_SERIES.source}</p>
-      ${poverty}
+      <div id="poverty-chart">${poverty}</div>
     </div>
   </div>
   <div class="two-col">
@@ -82,7 +92,7 @@ export function renderOverviewView() {
       <p>Poverty down to 8.57%, unemployment at 4.91%, an HDI of 75.02 and four in five people online.</p>
       <span class="go">Open Wellbeing →</span></a>
     <a class="explore-card" href="#/provinces"><h3>Provinces A–Z</h3>
-      <p>Search and sort all 38 provinces by name, population band and island region.</p>
+      <p>Search and sort all 38 provinces, compare any two side by side, and download the table as CSV.</p>
       <span class="go">Open Provinces A–Z →</span></a>
     <a class="explore-card" href="#/about"><h3>Sources &amp; Method</h3>
       <p>Every release behind these figures, how the charts are drawn and why some numbers are rounded.</p>
@@ -91,4 +101,31 @@ export function renderOverviewView() {
       <p>One square per province, coloured by how many people live there. Select any tile to read its band and rank.</p>
       <span class="go">Open the tile map →</span></a>
   </div>`;
+}
+
+export function bindOverviewView(root) {
+  const picker = root.querySelector('#trend-from');
+  const growthBox = root.querySelector('#growth-chart');
+  const povertyBox = root.querySelector('#poverty-chart');
+  const growthTitle = root.querySelector('#growth-title');
+  const povertyTitle = root.querySelector('#poverty-title');
+  if (!picker || !growthBox || !povertyBox || !growthTitle || !povertyTitle) return;
+
+  function fromYear(series, year) {
+    return { ...series, points: series.points.filter((point) => point.year >= year) };
+  }
+
+  function redraw() {
+    const year = Number(picker.value);
+    growthBox.innerHTML = renderLineChart(fromYear(GDP_GROWTH_SERIES, year), {
+      title: `GDP growth ${year} to 2024`,
+    });
+    povertyBox.innerHTML = renderLineChart(fromYear(POVERTY_SERIES, year), {
+      title: `Poverty rate, September ${year} to 2024`,
+    });
+    growthTitle.textContent = `GDP growth, ${year}–2024`;
+    povertyTitle.textContent = `Poverty rate, Sep ${year}–2024`;
+  }
+
+  picker.addEventListener('change', redraw);
 }

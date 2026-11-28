@@ -23,6 +23,7 @@ const ROUTE_RENDERERS = {
 };
 
 const ROUTE_BINDERS = {
+  overview: (module) => module.bindOverviewView,
   people: (module) => module.bindPeopleView,
   economy: (module) => module.bindEconomyView,
   provinces: (module) => module.bindProvincesView,

@@ -149,6 +149,8 @@ table.data-table { width: 100%; border-collapse: collapse; background: var(--car
   background: #fff; color: var(--ink); border-radius: 0;
 }
 .controls input[type="search"] { min-width: 230px; }
+.csv-button { font: inherit; font-size: 14.5px; font-weight: 600; padding: 7px 12px; border: 1px solid var(--ink); background: var(--ink); color: #faf6ee; border-radius: 0; cursor: pointer; }
+.csv-button:hover { background: var(--red); border-color: var(--red); }
 .result-count { font-size: 13.5px; color: var(--ink-soft); }
 
 .meaning { border-left: 4px solid var(--teal); background: var(--teal-soft); padding: 10px 14px; font-size: 15px; margin: 0 0 14px; }
